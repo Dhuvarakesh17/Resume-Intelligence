@@ -1,0 +1,10 @@
+target/
+.git/
+.gitignore
+.idea/
+*.iml
+API-TESTING.http
+HELP.md
+JOB-DESCRIPTION-GUIDE.md
+mvnw.cmd
+.env

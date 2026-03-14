@@ -1,0 +1,87 @@
+### Resume Backend API Testing
+### This file can be used in IntelliJ IDEA's HTTP Client
+
+### Variables
+@baseUrl = http://localhost:8080
+@token = YOUR_JWT_TOKEN_HERE
+@googleIdToken = YOUR_GOOGLE_ID_TOKEN_HERE
+@googleAuthorizationCode = YOUR_GOOGLE_AUTHORIZATION_CODE_HERE
+@googleRedirectUri = http://localhost:3000/auth/google/callback
+
+### 1. Register a new user
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "password123",
+  "name": "Demo User"
+}
+
+### 2. Login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "password123"
+}
+
+### 3. Login with Google ID Token
+POST {{baseUrl}}/api/auth/google
+Content-Type: application/json
+
+{
+  "idToken": "{{googleIdToken}}"
+}
+
+### 4. Login with Google Authorization Code
+POST {{baseUrl}}/api/auth/google
+Content-Type: application/json
+
+{
+  "authorizationCode": "{{googleAuthorizationCode}}",
+  "redirectUri": "{{googleRedirectUri}}"
+}
+
+### 5. Upload Resume WITHOUT Job Description (NO ML SCORING)
+POST {{baseUrl}}/api/resumes/upload
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="resume.pdf"
+Content-Type: application/pdf
+
+< C:/path/to/your/resume.pdf
+--WebAppBoundary--
+
+### 6. Upload Resume WITH Job Description (WITH ML SCORING) ✅
+POST {{baseUrl}}/api/resumes/upload
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="resume.pdf"
+Content-Type: application/pdf
+
+< C:/path/to/your/resume.pdf
+--WebAppBoundary
+Content-Disposition: form-data; name="jobDescription"
+
+We are seeking a talented Java Backend Developer to join our team. The ideal candidate should have:
+- 3+ years of experience with Java and Spring Boot
+- Strong understanding of RESTful APIs and microservices architecture
+- Experience with databases (SQL and NoSQL)
+- Knowledge of cloud platforms (Azure, AWS)
+- Excellent problem-solving skills
+- Experience with Docker and Kubernetes is a plus
+--WebAppBoundary--
+
+### 7. Get All My Resumes
+GET {{baseUrl}}/api/resumes
+Authorization: Bearer {{token}}
+
+### 8. Get Resume by ID
+GET {{baseUrl}}/api/resumes/1
+Authorization: Bearer {{token}}
